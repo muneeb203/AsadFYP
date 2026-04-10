@@ -367,7 +367,7 @@ const MapScene = ({
   return (
     <div className="w-full h-full relative" style={{ minHeight: 0 }}>
       <Canvas
-        camera={{ position: [10, 8, 10], fov: 45 }}
+        camera={{ position: [12, 14, 12], fov: 45 }}
         gl={{ antialias: true }}
         style={{ width: "100%", height: "100%" }}
       >

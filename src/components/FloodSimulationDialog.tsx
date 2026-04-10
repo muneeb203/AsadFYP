@@ -19,7 +19,7 @@ export default function FloodSimulationDialog({
 }: FloodSimulationDialogProps) {
   const [step, setStep] = useState<1 | 2>(1);
   const [selectedSector, setSelectedSector] = useState<Sector | null>(null);
-  const [floodHeight, setFloodHeight] = useState(2.0);
+  const [floodHeight, setFloodHeight] = useState(4.0);
 
   if (!open) return null;
 
@@ -31,14 +31,14 @@ export default function FloodSimulationDialog({
       // reset internal state
       setStep(1);
       setSelectedSector(null);
-      setFloodHeight(2.0);
+      setFloodHeight(4.0);
     }
   };
 
   const handleClose = () => {
     setStep(1);
     setSelectedSector(null);
-    setFloodHeight(2.0);
+    setFloodHeight(4.0);
     onClose();
   };
 
@@ -197,22 +197,22 @@ export default function FloodSimulationDialog({
               <input
                 type="range"
                 min={0.5}
-                max={5.0}
-                step={0.1}
+                max={12.0}
+                step={0.5}
                 value={floodHeight}
                 onChange={(e) => setFloodHeight(parseFloat(e.target.value))}
                 className="w-full accent-primary cursor-pointer"
               />
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>0.5 m</span>
-                <span>2.75 m</span>
-                <span>5.0 m</span>
+                <span>6.0 m</span>
+                <span>12.0 m</span>
               </div>
             </div>
 
             {/* Quick-select buttons */}
             <div className="grid grid-cols-5 gap-2">
-              {[1.0, 1.5, 2.0, 3.0, 4.0].map((h) => (
+              {[2.0, 4.0, 6.0, 9.0, 12.0].map((h) => (
                 <button
                   key={h}
                   onClick={() => setFloodHeight(h)}
@@ -230,22 +230,28 @@ export default function FloodSimulationDialog({
             {/* Flood severity indicator */}
             <div className="glass-panel rounded-lg p-3 text-xs space-y-1">
               <div className="text-muted-foreground mb-1 font-medium">Severity estimate:</div>
-              {floodHeight < 1.5 && (
+              {floodHeight < 3.0 && (
                 <div className="flex items-center gap-2 text-amber-400">
                   <div className="w-2 h-2 rounded-full bg-amber-400" />
                   Minor flooding — ground floors affected
                 </div>
               )}
-              {floodHeight >= 1.5 && floodHeight < 3.0 && (
+              {floodHeight >= 3.0 && floodHeight < 7.0 && (
                 <div className="flex items-center gap-2 text-orange-400">
                   <div className="w-2 h-2 rounded-full bg-orange-400" />
                   Moderate flooding — significant structural damage
                 </div>
               )}
-              {floodHeight >= 3.0 && (
+              {floodHeight >= 7.0 && floodHeight < 10.5 && (
                 <div className="flex items-center gap-2 text-red-400">
                   <div className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
                   Severe flooding — multiple buildings submerged
+                </div>
+              )}
+              {floodHeight >= 10.5 && (
+                <div className="flex items-center gap-2 text-red-500">
+                  <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                  Catastrophic — entire sector submerged
                 </div>
               )}
             </div>

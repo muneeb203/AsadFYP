@@ -16,7 +16,7 @@ import {
 const statCards = [
   {
     label: "Total Estimated Damage",
-    value: `$${dashboardStats.totalDamage.toLocaleString()}`,
+    value: `PKR ${dashboardStats.totalDamage.toLocaleString()}`,
     icon: DollarSign,
     accent: "text-primary",
   },
@@ -90,7 +90,7 @@ const Dashboard = () => {
               <BarChart data={barData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#1a2a3a" />
                 <XAxis dataKey="name" tick={{ fill: "#7aa", fontSize: 11 }} />
-                <YAxis tick={{ fill: "#7aa", fontSize: 11 }} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+                <YAxis tick={{ fill: "#7aa", fontSize: 11 }} tickFormatter={(v) => `PKR ${(v / 1000000).toFixed(1)}M`} />
                 <Tooltip
                   contentStyle={{
                     background: "hsl(222 40% 10% / 0.9)",
@@ -99,7 +99,7 @@ const Dashboard = () => {
                     color: "#e0f0ff",
                     fontSize: 12,
                   }}
-                  formatter={(value: number) => [`$${value.toLocaleString()}`, "Damage"]}
+                  formatter={(value: number) => [`PKR ${value.toLocaleString()}`, "Damage"]}
                 />
                 <Bar dataKey="damage" fill="#00cccc" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -185,7 +185,7 @@ const Dashboard = () => {
                       </span>
                     </td>
                     <td className="py-3 text-right text-foreground font-medium">
-                      ${b.estimatedDamage.toLocaleString()}
+                      PKR {b.estimatedDamage.toLocaleString()}
                     </td>
                   </tr>
                 ))}
