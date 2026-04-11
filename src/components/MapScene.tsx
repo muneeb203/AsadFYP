@@ -226,7 +226,7 @@ function WaterVolume({ floodRef }: { floodRef: React.MutableRefObject<number> })
     <>
       {/* Rippling surface plane */}
       <mesh ref={surfaceRef} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-        <planeGeometry args={[30, 30]} />
+        <planeGeometry args={[50, 50]} />
         <meshStandardMaterial
           color="#00aaff"
           transparent
@@ -239,7 +239,7 @@ function WaterVolume({ floodRef }: { floodRef: React.MutableRefObject<number> })
 
       {/* Translucent water body */}
       <mesh ref={volumeRef} visible={false}>
-        <boxGeometry args={[30, 1, 30]} />
+        <boxGeometry args={[50, 1, 50]} />
         <meshStandardMaterial
           color="#003399"
           transparent
@@ -380,12 +380,12 @@ const MapScene = ({
         gl={{ antialias: true }}
         style={{ width: "100%", height: "100%" }}
       >
-        <fog attach="fog" args={["#0a0e1a", 15, 40]} />
+        <fog attach="fog" args={["#0a0e1a", 25, 70]} />
         <ambientLight intensity={0.4} />
         <directionalLight position={[5, 10, 5]} intensity={0.5} color="#88ccff" />
         <pointLight position={[0, 5, 0]} intensity={0.3} color="#00ccff" />
 
-        <gridHelper args={[25, 50, "#003355", "#002233"]} position={[0, 0, 0]} />
+        <gridHelper args={[40, 80, "#003355", "#002233"]} position={[0, 0, 0]} />
 
         {/* Risk zones only available for sectors with building data (A, C, K) */}
         {hasBuildingData && activeSector && (
