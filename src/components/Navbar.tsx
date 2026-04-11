@@ -1,10 +1,11 @@
 import { NavLink } from "react-router-dom";
-import { Droplets, Map, LayoutDashboard, Home } from "lucide-react";
+import { Droplets, Map, LayoutDashboard, Home, Building2 } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Home", icon: Home },
   { to: "/map", label: "Map Viewer", icon: Map },
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/samples", label: "Sample Buildings", icon: Building2 },
 ];
 
 const Navbar = () => {

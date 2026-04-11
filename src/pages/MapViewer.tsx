@@ -40,7 +40,7 @@ function DxfStatusBadge({ status }: { status: DxfStatus }) {
       className="flex items-center gap-1.5 text-xs text-amber-400 cursor-help"
       title={
         "DXF file not found in /public/dwg/\n" +
-        "Expected: sector-a.dxf · sector-c.dxf · sector-k.dxf\n\n" +
+        "Expected: sector-a.dxf · sector-c.dxf · sector-k.dxf · phase-5.dxf\n\n" +
         "Convert DWG → DXF with LibreCAD, FreeCAD, or AutoCAD,\n" +
         "then save to the public/dwg/ folder."
       }
@@ -53,9 +53,10 @@ function DxfStatusBadge({ status }: { status: DxfStatus }) {
 
 // ── Built-in sector options ────────────────────────────────────────────────
 const BUILTIN_OPTIONS: SectorOption[] = [
-  { id: "A", name: "Sector A", isBuiltin: true },
-  { id: "C", name: "Sector C", isBuiltin: true },
-  { id: "K", name: "Sector K", isBuiltin: true },
+  { id: "A",  name: "Sector A",  isBuiltin: true },
+  { id: "C",  name: "Sector C",  isBuiltin: true },
+  { id: "K",  name: "Sector K",  isBuiltin: true },
+  { id: "P5", name: "Phase 5",   isBuiltin: true },
 ];
 
 // ── Page component ─────────────────────────────────────────────────────────
@@ -205,6 +206,7 @@ const MapViewer = () => {
       <div className="flex-1 min-h-0 overflow-hidden">
         <MapScene
           activeSector={activeSectorId}
+          activeSectorName={activeSectorName}
           customDxfContent={customDxfContent}
           floodConfig={floodConfig}
           onSimulationComplete={handleSimulationComplete}

@@ -8,7 +8,7 @@ import {
   riskColors,
   type Building,
 } from "@/data/mockData";
-import { DxfFloorPlan, type DxfStatus } from "@/components/DxfFloorPlan";
+import { DxfFloorPlan, type DxfStatus, type Sector as DxfSector } from "@/components/DxfFloorPlan";
 
 // Scale: 1 Three.js unit ≈ 2 real-world meters
 // User enters flood in meters → convert to Three.js units by × 0.5
@@ -285,11 +285,17 @@ export interface FloodConfig {
   active: boolean;
 }
 
-const BUILTIN_SECTORS = new Set(["A", "C", "K"]);
+/** Sectors that have a built-in DXF file served from /public/dwg/ */
+const BUILTIN_SECTORS = new Set(["A", "C", "K", "P5"]);
+
+/** Sectors that also have 3-D building models + risk zone overlays */
+const BUILDING_DATA_SECTORS = new Set(["A", "C", "K"]);
 
 interface MapSceneProps {
-  /** "A" | "C" | "K" for built-in, or any string id for custom */
+  /** "A" | "C" | "K" | "P5" for built-in, or any string id for custom */
   activeSector: string | null;
+  /** Human-readable name shown in the flood status panel */
+  activeSectorName?: string | null;
   /** DXF text content — only needed when activeSector is a custom id */
   customDxfContent?: string | null;
   floodConfig: FloodConfig | null;
@@ -300,6 +306,7 @@ interface MapSceneProps {
 
 const MapScene = ({
   activeSector,
+  activeSectorName,
   customDxfContent,
   floodConfig,
   onSimulationComplete,
@@ -316,9 +323,11 @@ const MapScene = ({
     ? floodConfig.targetMeters * METERS_TO_UNITS
     : 0;
 
-  // Built-in sectors have 3D building data; custom sectors show DXF only
+  // isBuiltin — has a DXF file in /public/dwg/ (A, C, K, P5)
   const isBuiltin = activeSector ? BUILTIN_SECTORS.has(activeSector) : false;
-  const displayBuildings = isBuiltin && activeSector
+  // hasBuildingData — has 3-D building models + risk zones (A, C, K only)
+  const hasBuildingData = activeSector ? BUILDING_DATA_SECTORS.has(activeSector) : false;
+  const displayBuildings = hasBuildingData && activeSector
     ? sectorBuildings[activeSector as "A" | "C" | "K"]
     : [];
 
@@ -378,15 +387,15 @@ const MapScene = ({
 
         <gridHelper args={[25, 50, "#003355", "#002233"]} position={[0, 0, 0]} />
 
-        {/* Risk zones only available for built-in sectors */}
-        {isBuiltin && activeSector && (
+        {/* Risk zones only available for sectors with building data (A, C, K) */}
+        {hasBuildingData && activeSector && (
           <RiskZones sector={activeSector as "A" | "C" | "K"} />
         )}
 
         {/* DXF floor plan — built-in uses URL fetch, custom uses inline content */}
         {activeSector && (
           isBuiltin
-            ? <DxfFloorPlan sector={activeSector as "A" | "C" | "K"} onStatus={onDxfStatus} />
+            ? <DxfFloorPlan sector={activeSector as DxfSector} onStatus={onDxfStatus} />
             : <DxfFloorPlan dxfContent={customDxfContent ?? undefined} onStatus={onDxfStatus} />
         )}
 
@@ -459,7 +468,7 @@ const MapScene = ({
             <div className="flex justify-between">
               <span className="text-muted-foreground">Sector</span>
               <span className="text-foreground font-semibold">
-                Sector {activeSector}
+                {activeSectorName ?? `Sector ${activeSector}`}
               </span>
             </div>
             <div className="flex justify-between">
@@ -520,8 +529,8 @@ const MapScene = ({
         </div>
       )}
 
-      {/* ── Risk zone legend — built-in sectors only ── */}
-      {isBuiltin && activeSector && (
+      {/* ── Risk zone legend — sectors with building data only (A, C, K) ── */}
+      {hasBuildingData && activeSector && (
         <div className="absolute bottom-14 right-4 glass-panel rounded-lg p-3 space-y-1.5 z-10 max-w-[200px]">
           <h5 className="font-display text-[10px] tracking-wider text-muted-foreground mb-2">
             RISK ZONES — SECTOR {activeSector}

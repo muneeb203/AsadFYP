@@ -13,13 +13,14 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import DxfParser from "dxf-parser";
 
-type Sector = "A" | "C" | "K";
+export type Sector = "A" | "C" | "K" | "P5";
 export type DxfStatus = "idle" | "loading" | "ok" | "error";
 
 const DXF_URLS: Record<Sector, string> = {
-  A: "/dwg/sector-a.dxf",
-  C: "/dwg/sector-c.dxf",
-  K: "/dwg/sector-k.dxf",
+  A:  "/dwg/sector-a.dxf",
+  C:  "/dwg/sector-c.dxf",
+  K:  "/dwg/sector-k.dxf",
+  P5: "/dwg/phase-5.dxf",
 };
 
 // ── geometry helpers ───────────────────────────────────────────────────────
@@ -195,7 +196,7 @@ async function fetchDxf(url: string): Promise<string> {
 // ── React Three Fiber component ───────────────────────────────────────────
 
 interface DxfFloorPlanProps {
-  /** Built-in sector — file is fetched from /public/dwg/sector-{a|c|k}.dxf */
+  /** Built-in sector — file is fetched from /public/dwg/ */
   sector?: Sector;
   /** Custom sector — DXF text already in memory (from file upload) */
   dxfContent?: string;

@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Home from "@/pages/Home";
 import MapViewer from "@/pages/MapViewer";
 import Dashboard from "@/pages/Dashboard";
+import SampleBuildings from "@/pages/SampleBuildings";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/map" element={<MapViewer />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/samples" element={<SampleBuildings />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
