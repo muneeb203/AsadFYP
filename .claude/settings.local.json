@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(grep -n \"^INSERT$\\\\|^XREF\\\\|flag.*36\\\\| 70$\" \"E:/convosol/asadFYP/aquasense-vision-main/public/dwg/phase-5.dxf\")",
+      "Bash(python3 -c ':*)"
     ]
   }
 }

@@ -376,7 +376,7 @@ const MapScene = ({
   return (
     <div className="w-full h-full relative" style={{ minHeight: 0 }}>
       <Canvas
-        camera={{ position: [12, 14, 12], fov: 45 }}
+        camera={{ position: [18, 22, 18], fov: 50 }}
         gl={{ antialias: true }}
         style={{ width: "100%", height: "100%" }}
       >
@@ -421,8 +421,8 @@ const MapScene = ({
         <OrbitControls
           enablePan
           maxPolarAngle={Math.PI / 2.2}
-          minDistance={4}
-          maxDistance={25}
+          minDistance={6}
+          maxDistance={60}
         />
       </Canvas>
 

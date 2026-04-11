@@ -131,17 +131,25 @@ function buildPositions(dxfText: string): Float32Array | null {
     return null;
   }
 
-  // Collect from top-level entities + *Model_Space block
+  // Collect from top-level entities + all blocks (Model_Space first, then all named blocks)
   const segs: Seg[] = [];
   segs.push(...entitiesToSegs(dxf.entities ?? []));
 
-  const modelSpace =
-    dxf.blocks?.["*Model_Space"] ??
-    dxf.blocks?.["*MODEL_SPACE"];
-  if (modelSpace) segs.push(...entitiesToSegs(modelSpace.entities ?? []));
+  const SYSTEM_BLOCKS = new Set(["*Model_Space", "*MODEL_SPACE", "*Paper_Space", "*PAPER_SPACE"]);
+
+  if (dxf.blocks) {
+    for (const [name, block] of Object.entries(dxf.blocks)) {
+      if (block?.entities?.length) {
+        segs.push(...entitiesToSegs(block.entities));
+        if (!SYSTEM_BLOCKS.has(name)) {
+          console.log(`[DxfFloorPlan] Block "${name}": ${block.entities.length} entities`);
+        }
+      }
+    }
+  }
 
   if (segs.length === 0) {
-    console.warn("[DxfFloorPlan] No renderable geometry found");
+    console.warn("[DxfFloorPlan] No renderable geometry found — file may use an unresolved XREF");
     return null;
   }
 
