@@ -165,7 +165,7 @@ function buildPositions(dxfText: string): Float32Array | null {
 
   const cx = (minX + maxX) / 2;
   const cy = (minY + maxY) / 2;
-  const scale = 22 / (Math.max(maxX - minX, maxY - minY) || 1);
+  const scale = 30 / (Math.max(maxX - minX, maxY - minY) || 1);
 
   const arr = new Float32Array(segs.length * 6);
   let i = 0;

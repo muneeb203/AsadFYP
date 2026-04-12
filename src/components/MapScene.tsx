@@ -226,7 +226,7 @@ function WaterVolume({ floodRef }: { floodRef: React.MutableRefObject<number> })
     <>
       {/* Rippling surface plane */}
       <mesh ref={surfaceRef} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
-        <planeGeometry args={[50, 50]} />
+        <planeGeometry args={[70, 70]} />
         <meshStandardMaterial
           color="#00aaff"
           transparent
@@ -239,7 +239,7 @@ function WaterVolume({ floodRef }: { floodRef: React.MutableRefObject<number> })
 
       {/* Translucent water body */}
       <mesh ref={volumeRef} visible={false}>
-        <boxGeometry args={[50, 1, 50]} />
+        <boxGeometry args={[70, 1, 70]} />
         <meshStandardMaterial
           color="#003399"
           transparent
@@ -376,16 +376,16 @@ const MapScene = ({
   return (
     <div className="w-full h-full relative" style={{ minHeight: 0 }}>
       <Canvas
-        camera={{ position: [18, 22, 18], fov: 50 }}
+        camera={{ position: [8, 10, 8], fov: 55 }}
         gl={{ antialias: true }}
         style={{ width: "100%", height: "100%" }}
       >
-        <fog attach="fog" args={["#0a0e1a", 25, 70]} />
+        <fog attach="fog" args={["#0a0e1a", 20, 65]} />
         <ambientLight intensity={0.4} />
         <directionalLight position={[5, 10, 5]} intensity={0.5} color="#88ccff" />
         <pointLight position={[0, 5, 0]} intensity={0.3} color="#00ccff" />
 
-        <gridHelper args={[40, 80, "#003355", "#002233"]} position={[0, 0, 0]} />
+        <gridHelper args={[60, 120, "#003355", "#002233"]} position={[0, 0, 0]} />
 
         {/* Risk zones only available for sectors with building data (A, C, K) */}
         {hasBuildingData && activeSector && (
@@ -421,8 +421,8 @@ const MapScene = ({
         <OrbitControls
           enablePan
           maxPolarAngle={Math.PI / 2.2}
-          minDistance={6}
-          maxDistance={60}
+          minDistance={3}
+          maxDistance={70}
         />
       </Canvas>
 

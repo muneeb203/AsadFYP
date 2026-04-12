@@ -1,4 +1,5 @@
-import { Building2 } from "lucide-react";
+import { useState } from "react";
+import { Building2, X, ZoomIn } from "lucide-react";
 
 const samples = [
   {
@@ -18,6 +19,8 @@ const samples = [
 ];
 
 const SampleBuildings = () => {
+  const [lightbox, setLightbox] = useState<(typeof samples)[0] | null>(null);
+
   return (
     <div className="min-h-screen pt-16 grid-overlay">
       <div className="container mx-auto px-6 py-10 space-y-10">
@@ -41,11 +44,14 @@ const SampleBuildings = () => {
             <div
               key={item.label}
               className="glass-panel neon-border rounded-2xl overflow-hidden
-                hover:bg-primary/5 transition-all duration-300 group"
+                hover:bg-primary/5 transition-all duration-300 group cursor-pointer"
+              onClick={() => setLightbox(item)}
             >
               {/* Image */}
-              <div className="relative w-full bg-background/60 overflow-hidden"
-                style={{ height: "320px" }}>
+              <div
+                className="relative w-full bg-background/60 overflow-hidden"
+                style={{ height: "320px" }}
+              >
                 <img
                   src={item.src}
                   alt={item.label}
@@ -68,6 +74,15 @@ const SampleBuildings = () => {
                 >
                   {item.tag}
                 </span>
+                {/* Zoom hint */}
+                <div className="absolute inset-0 flex items-center justify-center
+                  opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                  bg-black/30">
+                  <div className="flex items-center gap-2 text-white text-sm font-medium">
+                    <ZoomIn className="w-5 h-5" />
+                    Click to enlarge
+                  </div>
+                </div>
               </div>
 
               {/* Info */}
@@ -83,6 +98,60 @@ const SampleBuildings = () => {
           ))}
         </div>
       </div>
+
+      {/* ── Lightbox ── */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={{ background: "rgba(0,0,0,0.88)" }}
+          onClick={() => setLightbox(null)}
+        >
+          {/* Close button */}
+          <button
+            className="absolute top-5 right-5 p-2 rounded-full glass-panel
+              text-muted-foreground hover:text-foreground hover:bg-white/10
+              transition-all z-10"
+            onClick={() => setLightbox(null)}
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {/* Image container — stop propagation so clicking image doesn't close */}
+          <div
+            className="relative max-w-5xl w-full max-h-[90vh] flex flex-col
+              glass-panel neon-border rounded-2xl overflow-hidden animate-fade-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={lightbox.src}
+              alt={lightbox.label}
+              className="w-full object-contain"
+              style={{ maxHeight: "78vh" }}
+            />
+            {/* Caption bar */}
+            <div className="px-6 py-4 flex items-center gap-3 shrink-0">
+              <span
+                className="px-3 py-1 rounded-full text-[11px] font-display tracking-wider font-semibold shrink-0"
+                style={{
+                  color: lightbox.tagColor,
+                  background: `${lightbox.tagColor}22`,
+                  border: `1px solid ${lightbox.tagColor}55`,
+                }}
+              >
+                {lightbox.tag}
+              </span>
+              <div>
+                <p className="font-display text-sm tracking-wider text-foreground">
+                  {lightbox.label}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  {lightbox.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
